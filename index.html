@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANJI 111</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f8c8dc">
+<!-- iOS App Meta Tags -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="anji111">
+<link rel="apple-touch-icon" href="icon.svg">
+<script>
+  // When opening the file locally (file://) some browsers block manifest requests.
+  // Remove the manifest link to avoid CORS errors when running from the filesystem.
+  if (location.protocol === 'file:') {
+    const link = document.querySelector('link[rel="manifest"]');
+    if (link) link.parentNode.removeChild(link);
+    console.warn('manifest removed to avoid CORS errors when opening file://');
+  }
+</script>
+</head>
+<body>
+
+<!-- APP -->
+<div id="appSection" style="display:block;">
+
+<div id="welcomeModal" class="modal hidden">
+  <div class="modal-content">
+    <span class="close" onclick="closeWelcomeModal()">&times;</span>
+    <h2>✨ Welcome to Your Journey</h2>
+    <p>What's your main focus for today?</p>
+    <input id="todayFocus" type="text" placeholder="e.g., Stay consistent with my goals..." class="modal-input">
+    <button onclick="setTodayFocus()" class="btn-primary btn-modal">Let's Go! 💖</button>
+  </div>
+</div>
+
+<header>
+<h1>✨ anjiii111</h1>
+<p class="tagline">Your journey to becoming your best self</p>
+</header>
+
+<main class="container">
+
+<section class="card goals-section">
+<div class="section-header">
+<h2>🎯 Goals</h2>
+<p>What are you working towards today?</p>
+</div>
+<div class="input-group">
+<input id="goalInput" type="text" placeholder="Add a goal...">
+<button onclick="addGoal()" class="btn-primary">Add</button>
+</div>
+<ul id="goalList"></ul>
+<p id="goalCount" class="goal-count"></p>
+</section>
+
+<section class="card journal-section">
+<div class="section-header">
+<h2>📖 Daily Journal</h2>
+<p>Reflect on your progress and track your journey</p>
+</div>
+
+<!-- DATE SELECT -->
+<input type="date" id="journalDate">
+
+<textarea id="journalInput" rows="6"
+placeholder="What did I do today to become her?"></textarea>
+
+<p id="wordCount" class="journal-meta">0 words</p>
+
+<h3 style="margin-top: 25px; margin-bottom: 15px; color: #c9a8d8; font-size: 1.1rem;">How is your mood today?</h3>
+<p style="margin-bottom: 15px; color: #999; font-size: 0.9rem;">Select how you're feeling to track your emotional journey</p>
+
+<div class="mood-buttons">
+<button onclick="selectMood('happy', this)" class="mood-btn">😊</button>
+<button onclick="selectMood('sad', this)" class="mood-btn">😢</button>
+<button onclick="selectMood('love', this)" class="mood-btn">❤️</button>
+<button onclick="selectMood('motivated', this)" class="mood-btn">💪</button>
+<button onclick="selectMood('calm', this)" class="mood-btn">😌</button>
+<button onclick="selectMood('excited', this)" class="mood-btn">🤩</button>
+<button onclick="selectMood('grateful', this)" class="mood-btn">🙏</button>
+<button onclick="selectMood('peaceful', this)" class="mood-btn">🌸</button>
+<button onclick="selectMood('creative', this)" class="mood-btn">✨</button>
+<button onclick="selectMood('confident', this)" class="mood-btn">👑</button>
+</div>
+
+<div style="margin-top: 15px;">
+<p style="color: #999; font-size: 0.85rem; margin-bottom: 8px;">Or describe your mood in your own words:</p>
+<input type="text" id="customMood" placeholder="e.g., energized, anxious, inspired..." class="modal-input" style="margin-top: 8px;" onchange="setCustomMood()">
+</div>
+
+<button onclick="saveJournal(this)" class="btn-primary" id="saveJournalBtn">Save Entry</button>
+</section>
+
+<section class="card vision-section">
+<h2>✨ Vision Board</h2>
+<label for="imageUpload" class="file-input-label">+ Add Image</label>
+<input type="file" id="imageUpload" accept="image/*">
+<div id="imageGallery"></div>
+</section>
+
+<section class="card affirmation-section">
+<div class="section-header">
+<h2>💖 Daily Affirmation</h2>
+<p>Your personalized daily reminder to inspire you</p>
+</div>
+<div class="affirmation-box">
+<p id="affirmationText">✨ Click "Inspire Me" to discover your daily affirmation</p>
+</div>
+<button onclick="generateAffirmation()" class="btn-primary btn-large">✨ Inspire Me</button>
+</section>
+
+<section class="card habits-section">
+<h2>🔥 Habit Streak Tracker</h2>
+<div id="habits"></div>
+</section>
+
+<section class="card daily-habits-section">
+<h2>✅ Daily Habits Checklist</h2>
+<input id="dailyHabitInput" type="text" placeholder="Add a daily habit...">
+<button onclick="addDailyHabit()">Add</button>
+<ul id="dailyHabitsList"></ul>
+</section>
+
+</main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
